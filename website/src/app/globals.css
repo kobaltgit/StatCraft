@@ -28,17 +28,24 @@
   --color-bg: var(--bg);
   --color-bg-raised: var(--bg-raised);
   --color-bg-sunken: var(--bg-sunken);
+  --color-raised: var(--bg-raised);
+  --color-sunken: var(--bg-sunken);
   --color-ink: var(--ink);
   --color-ink-strong: var(--ink-strong);
+  --color-text: var(--ink);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
+  --color-accent-hover: #3d76d1;
   --color-accent-ink: var(--accent-ink);
   --color-scale: var(--scale);
   --color-ordinal: var(--ordinal);
   --color-nominal: var(--nominal);
+  --color-amber: #f59e0b;
+  --color-emerald: #10b981;
+  --color-text-muted: var(--muted);
   --color-invert-bg: var(--invert-bg);
   --color-invert-fg: var(--invert-fg);
 
