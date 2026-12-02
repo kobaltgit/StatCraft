@@ -4360,3 +4360,22 @@
    * Обновлены `docs/FEATURES.md`, `docs/FEATURES_RU.md`, `docs/ROADMAP.md`, `docs/ROADMAP.en.md`, `docs/CHECKLIST.md` и хроники;
    * Пройдены все проверки Quality Gate (`file-guard`, `design-guard`, `layers`, `clippy`, `cargo test`).
 
+---
+
+### Фаза 131: Кросс-компиляция Windows ARM64, интеграция CodeRabbit & SonarQube Cloud и подготовка релиза v0.4.11 (`specs/038-windows-arm64-ci-and-release`)
+*Время: 2 декабря 2026, 11:33 (~25 минут)*
+
+По запросу пользователя Windows on ARM и в соответствии со спецификацией `specs/038-windows-arm64-ci-and-release` реализована нативная поддержка **Windows ARM64 (`aarch64-pc-windows-msvc`)**, подключены **CodeRabbit** и **SonarQube Cloud**, а версия проекта повышена до **`0.4.11`**:
+1. **Сборка и упаковка Windows ARM64:**
+   * В `.github/workflows/release.yml` добавлена джоба `build-windows-arm64` на базе `windows-latest` с таргетом `aarch64-pc-windows-msvc`, формирующая `statcraft-windows-arm64.zip` и `statcraft-windows-arm64-installer.exe`;
+   * Сценарий `packaging/windows/installer.iss` параметризован через директивы препроцессора `TargetArch` / `BinaryPath` (для `arm64` выставляются `ArchitecturesAllowed=arm64` и `ArchitecturesInstallIn64BitMode=arm64`);
+   * В `.github/workflows/ci.yml` добавлена джоба `check-windows-arm64` (`cargo check --package statcraft_app --target aarch64-pc-windows-msvc -j 1`) для валидации ARM64-сборки на каждом Pull Request'е;
+   * На сайте (`website/src/lib/release.ts`, `use-release.ts`, `download-button.tsx`) добавлены Windows ARM64 бинарники и асинхронное определение архитектуры через Chromium `navigator.userAgentData`.
+2. **CodeRabbit & SonarQube Cloud:**
+   * Добавлен конфиг `.coderabbit.yaml` (Schema v2) с правилами проверки Safe Rust, Zero-Panic, `DialogKit`, Zero-Hardcode i18n и Vector-First UI;
+   * Настроены `sonar-project.properties` (с непересекающимися `sonar.sources` и `sonar.tests` для проекта `kobaltgit_StatCraft`) и `.github/workflows/sonarcloud.yml` (диагностика `cargo clippy`, отчёт покрытия `cargo-llvm-cov` LCOV, безопасный gate на `SONAR_TOKEN`);
+   * В `README.md` и `README.ru.md` добавлены бейджи SonarCloud Quality Gate Status и CodeRabbit Reviews.
+3. **Синхронизация релиза v0.4.11 и DoD:**
+   * Версия `0.4.11` синхронизирована в `Cargo.toml`, `packaging/windows/installer.iss`, `packaging/macos/Info.plist`, `packaging/linux/control`, `.github/workflows/release.yml`, `website/src/lib/release.ts`, `CHANGELOG.md` и `RELEASE_NOTES.md`;
+   * Пройдены локальные проверки `cargo run -p xtask -j 1 -- ci` и сборка `website/`.
+

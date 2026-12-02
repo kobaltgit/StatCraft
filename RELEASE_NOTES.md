@@ -1,4 +1,4 @@
-# StatCraft v0.4.10
+# StatCraft v0.4.11
 
 [English](#english) | [Русский](#русский)
 
@@ -7,32 +7,27 @@
 <a name="english"></a>
 ## English
 
-StatCraft v0.4.10 introduces **TURF (Total Unduplicated Reach and Frequency) Analysis** (`SPSSINC TURF`, Features 034–036) for market research and assortment optimization, along with a global static **`i18n-guard`** CI linter and Output Viewer variable label improvements.
+StatCraft v0.4.11 introduces **official Windows ARM64 (`aarch64-pc-windows-msvc`) release builds**, expanding native support for Windows on ARM devices (Snapdragon / Copilot+ PCs), alongside **CodeRabbit** AI pull-request reviews and **SonarQube Cloud** continuous static analysis & coverage tracking.
 
-### 📊 TURF Analysis (`SPSSINC TURF`, Features 034–036)
-* **Combinatorial Reach & Frequency Engine:**
-  * Packed `Vec<u64>` respondent bitset evaluation for $k = 1 \dots K_{\max}$ combinations (`BESTN`), computing **Unduplicated Reach** (count & `% of Cases`), **Frequency** (count, `% of Responses`, and **Mean Responses** per reached case).
-  * Respects active dataset case weights (`WEIGHT BY`) and case filters (`SELECT IF` / `filter_$`).
-  * Supports positive response criteria (`CRITERIA`), minimum positive percentage screening (`MINPERCENT`), always required items (`FORCE`), iterative `REMOVALCYCLES`, `MAXSETS` checked `u128` operation guard, **Importance Weights** (`/IMPORTANCE STRICT`), and **Tournament Heats** (`/HEATS USEHEATS`, `HEATSIZE`, `NUMWINNERS`) for large variable pools.
-* **DialogKit UI & Canonical `.sps` Syntax:**
-  * Added **Analyze > Descriptive Statistics > TURF Analysis...** (`TurfDialog`) with **Importance Weights...** and **Advanced Selection...** subdialogs, plus full `SPSSINC TURF` / `TURF` syntax round-trip.
-* **Output Viewer & Export:**
-  * Case & Parameter Summary table, Reach & Frequency Pivot Tables per cycle and size with human-readable variable `Label`s, vector Reach & Frequency curves, and TSV/HTML/TXT export.
+### 🖥️ Native Windows ARM64 Support (`aarch64-pc-windows-msvc`)
+* **Automated ARM64 Cross-Compilation in CI & Releases:**
+  * Every GitHub Release now automatically builds and publishes both **Windows ARM64 Portable (`statcraft-windows-arm64.zip`)** and a native **Windows ARM64 Installer (`statcraft-windows-arm64-installer.exe`)** alongside existing Windows x64, macOS (ARM64 / Intel), and Linux (x64) packages.
+  * Parameterized `packaging/windows/installer.iss` with `ArchitecturesAllowed=arm64` / `ArchitecturesInstallIn64BitMode=arm64` for native ARM64 installation without x64 emulation overhead.
+  * Added a dedicated `check-windows-arm64` job to `.github/workflows/ci.yml` to verify `aarch64-pc-windows-msvc` compilation on every Pull Request.
+* **Website Download & Architecture Detection:**
+  * Added Windows ARM64 `.exe` installer and `.zip` portable options to the website download selector (`website/`), with automatic Chromium `userAgentData` architecture detection for Windows ARM64 visitors.
 
-### 🛡️ Global i18n Guard & Output Viewer Polish
-* **Global `xtask i18n-guard`:** Integrated a static UI localization linter into `cargo xtask ci` to permanently prevent hardcoded strings in dialog widgets and Output Viewer table headers.
-* **Fixes:** Corrected TURF `% of Responses` calculation (ratio to total positive responses), localized all TURF/Explore table headers, and fixed `TurfDialog` sidebar button wrapping.
+### 🛡️ Automated Quality Gates: CodeRabbit & SonarQube Cloud
+* **CodeRabbit AI Reviews (`.coderabbit.yaml`):** Configured automated Pull Request reviews aligned with StatCraft's Safe Rust, Zero-Panic, `DialogKit`, Zero-Hardcode i18n, and Vector-First UI standards.
+* **SonarQube Cloud (`.github/workflows/sonarcloud.yml` & `sonar-project.properties`):** Integrated CI-based static analysis uploading `cargo clippy` diagnostics and `cargo-llvm-cov` LCOV test coverage reports to `sonarcloud.io/dashboard?id=kobaltgit_StatCraft`.
 
-### 📋 Full Changelog for v0.4.10
+### 📋 Full Changelog for v0.4.11
 ```markdown
-## [0.4.10] - 2026-11-26
+## [0.4.11] - 2026-12-02
 
 ### Added
-- **TURF Analysis (Features 034–036):** Clean-room combinatorial TURF engine (`stat.turf`), Importance Weights, Tournament Heats, Removal Cycles, DialogKit UI + subdialogs, `SPSSINC TURF` .sps round-trip, Pivot Tables with variable labels, Reach & Frequency chart, and TSV/HTML/TXT export.
-- **Global Static i18n Linter (`xtask i18n-guard`):** Enforces zero hardcoded UI strings and table headers across all dialogs and views in CI.
-
-### Fixed
-- **TURF & Output Viewer:** Fixed `% of Responses` denominator, localized all TURF and Explore report table headers, and fixed `TurfDialog` right sidebar layout.
+- **Windows ARM64 Release Builds (`aarch64-pc-windows-msvc`):** Automated cross-compilation in `release.yml`, parameterized Inno Setup ARM64 installer (`installer.iss`), PR cross-check in `ci.yml`, and website download matrix + Chromium UA-CH ARM64 detection.
+- **CodeRabbit & SonarQube Cloud:** Added `.coderabbit.yaml`, `sonar-project.properties`, `.github/workflows/sonarcloud.yml` (Clippy JSON + `cargo-llvm-cov` LCOV), and README status badges.
 ```
 
 ---
@@ -40,29 +35,25 @@ StatCraft v0.4.10 introduces **TURF (Total Unduplicated Reach and Frequency) Ana
 <a name="русский"></a>
 ## Русский
 
-Релиз StatCraft v0.4.10 добавляет **TURF-анализ** (*Total Unduplicated Reach and Frequency*, `SPSSINC TURF`, Features 034–036) для маркетинговых исследований и оптимизации продуктовых линеек, а также глобальный статический линтер локализации **`i18n-guard`** и отображение меток переменных в выводе TURF.
+Релиз StatCraft v0.4.11 добавляет **официальные сборки для Windows ARM64 (`aarch64-pc-windows-msvc`)**, обеспечивая нативную работу на устройствах Windows on ARM (Snapdragon / Copilot+ PC) без эмуляции x64, а также подключает **CodeRabbit** для автоматического ревью Pull Request'ов и **SonarQube Cloud** для непрерывного статического анализа и учёта покрытия тестами.
 
-### 📊 TURF-анализ (`SPSSINC TURF`, Features 034–036)
-* **Комбинаторный движок охвата и частоты:**
-  * Быстрый битовый расчёт на `Vec<u64>` для комбинаций размера $k = 1 \dots K_{\max}$ (`BESTN`): **Недублированный охват** (количество и `% наблюдений`), **Частота** (количество, `% ответов` и **Среднее ответов** на достигнутого респондента).
-  * Учёт весов наблюдений (`WEIGHT BY`) и фильтра (`filter_$`), критериев положительных ответов (`CRITERIA`), порога отсечения (`MINPERCENT`), обязательных переменных (`FORCE`), циклов исключения (`REMOVALCYCLES`), лимита операций (`MAXSETS`), **Весов важности** (`/IMPORTANCE STRICT`) и эвристики **Расширенного выбора / Заездов** (`/HEATS`).
-* **Интерфейс `DialogKit` и синтаксис `.sps`:**
-  * Пункт меню **Анализ > Описательные статистики > TURF-анализ...** с поддиалогами **Веса...** и **Расширенный выбор...**, а также полный round-trip синтаксиса `SPSSINC TURF` / `TURF`.
-* **Просмотр вывода и экспорт:**
-  * Таблица сводки параметров, сводные таблицы «Охват и частота» по циклам и размерам с подстановкой текстовых меток переменных из словаря, векторный график охвата и частоты, экспорт в TSV/HTML/TXT.
+### 🖥️ Нативная поддержка Windows ARM64 (`aarch64-pc-windows-msvc`)
+* **Автоматическая кросс-компиляция под ARM64 в CI и релизах:**
+  * В каждый релиз на GitHub теперь автоматически включаются **портативная сборка (`statcraft-windows-arm64.zip`)** и нативный **установщик Windows ARM64 (`statcraft-windows-arm64-installer.exe`)** наряду со сборками для Windows x64, macOS (ARM64 / Intel) и Linux (x64).
+  * Сценарий `packaging/windows/installer.iss` параметризован для нативной установки на ARM64 (`ArchitecturesAllowed=arm64`, `ArchitecturesInstallIn64BitMode=arm64`).
+  * В `.github/workflows/ci.yml` добавлена джоба `check-windows-arm64`, проверяющая компиляцию под `aarch64-pc-windows-msvc` на каждом Pull Request'е.
+* **Обновление сайта и автоопределение архитектуры:**
+  * В выпадающее меню загрузок на сайте (`website/`) добавлены варианты для Windows ARM64 (`.exe` и `.zip`), а также автоопределение архитектуры ARM64 в Chromium-браузерах через `navigator.userAgentData`.
 
-### 🛡️ Глобальный запрет сырых строк (`i18n-guard`) и исправления
-* **Статический линтер `xtask i18n-guard`:** Встроен в `cargo xtask ci` и pre-push hook — автоматически блокирует любые нелокализованные заголовки таблиц и строки интерфейса в `dialogs/` и `views/`.
-* **Исправления:** Исправлен расчёт `% ответов` (доля от общего числа положительных ответов), локализованы все заголовки таблиц TURF и Explore, исправлена ширина правой колонки кнопок в диалоге `TURF-анализ`.
+### 🛡️ Интеграция CodeRabbit и SonarQube Cloud
+* **CodeRabbit (`.coderabbit.yaml`):** Настроено автоматическое ревью Pull Request'ов с проверкой правил Safe Rust, Zero-Panic, `DialogKit`, Zero-Hardcode i18n и Vector-First UI.
+* **SonarQube Cloud (`.github/workflows/sonarcloud.yml` и `sonar-project.properties`):** Подключён CI-анализ с выгрузкой диагностики `cargo clippy` и покрытия тестами `cargo-llvm-cov` (LCOV) в проект `kobaltgit_StatCraft`, а также добавлены статусные бейджи в README.
 
-### 📋 Полный список изменений v0.4.10
+### 📋 Полный список изменений v0.4.11
 ```markdown
-## [0.4.10] - 2026-11-26
+## [0.4.11] - 2026-12-02
 
 ### Added
-- **TURF Analysis (Features 034–036):** Чистый комбинаторный движок TURF (`stat.turf`), веса важности, заезды (Heats), циклы исключения, диалог и поддиалоги на `DialogKit`, синтаксис `SPSSINC TURF`, сводные таблицы с метками переменных, векторный график и экспорт TSV/HTML/TXT.
-- **Global Static i18n Linter (`xtask i18n-guard`):** Автоматический запрет сырых строк интерфейса и заголовков таблиц в `ci`.
-
-### Fixed
-- **TURF & Output Viewer:** Исправлен знаменатель `% ответов`, локализованы заголовки таблиц TURF и Explore, исправлена верстка правой колонки в `TurfDialog`.
+- **Сборки Windows ARM64 (`aarch64-pc-windows-msvc`):** Кросс-компиляция в `release.yml`, параметризация Inno Setup (`installer.iss`), проверка PR в `ci.yml`, матрица загрузок и автоопределение ARM64 на сайте.
+- **CodeRabbit и SonarQube Cloud:** Конфигурации `.coderabbit.yaml`, `sonar-project.properties`, workflow `.github/workflows/sonarcloud.yml` (`clippy` + `cargo-llvm-cov`) и бейджи качества в README.
 ```

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import {
   FALLBACK_RELEASE,
   detectUserOs,
+  detectUserArchAsync,
   getPrimaryAsset,
   type ReleaseData,
   type ReleaseAsset,
@@ -44,8 +45,20 @@ export function useRelease(): UseReleaseResult {
     const detected = detectUserOs();
     setOsInfo(detected);
 
-    // 2. Fetch latest release from API route (with local caching)
+    // 2. Refine Windows ARM64 architecture via Chromium UA-CH API if available
     let isMounted = true;
+    detectUserArchAsync(detected.os, detected.arch).then((resolvedArch) => {
+      if (isMounted && detected.os === 'windows' && resolvedArch === 'arm64' && detected.arch !== 'arm64') {
+        setOsInfo({
+          os: 'windows',
+          arch: 'arm64',
+          labelEn: 'Windows (ARM64)',
+          labelRu: 'Windows (ARM64)',
+        });
+      }
+    });
+
+    // 3. Fetch latest release from API route (with local caching)
     setIsLoading(true);
 
     fetch('/api/release')

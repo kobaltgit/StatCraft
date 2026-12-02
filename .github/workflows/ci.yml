@@ -50,3 +50,19 @@ jobs:
 
       - name: Run CI Quality Gates
         run: cargo run -p xtask -j 1 -- ci
+
+  check-windows-arm64:
+    name: Cross-Check (Windows ARM64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain (ARM64 target)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-pc-windows-msvc
+
+      - name: Check StatCraft for Windows ARM64
+        shell: pwsh
+        run: cargo check --package statcraft_app --target aarch64-pc-windows-msvc -j 1

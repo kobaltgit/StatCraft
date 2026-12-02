@@ -25,6 +25,8 @@
     <img src="https://img.shields.io/badge/Oracle-SciPy%20(Δ%20%3C%2010⁻⁶)-blueviolet.svg" alt="Oracle: SciPy (Δ < 10⁻⁶)" />
     <img src="https://img.shields.io/badge/i18n-EN%20%7C%20RU-informational.svg" alt="i18n: EN | RU" />
     <a href="#4-statcraft-bridge--ai-agents-model-context-protocol--code-mode"><img src="https://img.shields.io/badge/MCP-Live%20Bridge%20%26%20Code%20Mode-6366F1?logo=anthropic&logoColor=white" alt="MCP: Live Bridge & Code Mode" /></a>
+    <a href="https://sonarcloud.io/dashboard?id=kobaltgit_StatCraft"><img src="https://sonarcloud.io/api/project_badges/measure?project=kobaltgit_StatCraft&metric=alert_status" alt="Quality Gate Status" /></a>
+    <a href="https://coderabbit.ai"><img src="https://img.shields.io/coderabbit/prs/github/kobaltgit/StatCraft?labelColor=171717&color=FF570A&link=https%3A%2F%2Fcoderabbit.ai&label=CodeRabbit+Reviews" alt="CodeRabbit Pull Request Reviews" /></a>
     <a href="https://remade.wiki/projects/statcraft/"><img src="https://remade.wiki/badges/listed-on-remade-classic.svg" alt="Listed on Remade" /></a>
     <a href="https://app.lava.top/kobaltgit"><img src="https://img.shields.io/badge/Sponsor-Lava.top-FF5C35?logo=githubsponsors&logoColor=white" alt="Sponsor: Lava.top" /></a>
   </p>

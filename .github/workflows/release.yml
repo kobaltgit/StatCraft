@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release Tag (e.g. v0.4.10)'
+        description: 'Release Tag (e.g. v0.4.11)'
         required: false
-        default: 'v0.4.10'
+        default: 'v0.4.11'
 
 permissions:
   contents: write
@@ -61,6 +61,61 @@ jobs:
           path: |
             dist/statcraft-windows-x64.zip
             dist/statcraft-windows-x64-installer.exe
+          if-no-files-found: error
+
+  build-windows-arm64:
+    name: Build Windows (ARM64 Cross-Compile)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain (ARM64 target)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-pc-windows-msvc
+
+      - name: Build StatCraft for Windows ARM64 in Release Mode
+        shell: pwsh
+        run: cargo build --package statcraft_app --release --target aarch64-pc-windows-msvc -j 1
+
+      - name: Package Windows ARM64 Artifacts (Portable & Installer)
+        shell: pwsh
+        run: |
+          # 1. Portable ZIP
+          New-Item -ItemType Directory -Force -Path staging
+          Copy-Item target/aarch64-pc-windows-msvc/release/statcraft_app.exe staging/
+          Copy-Item -Recurse locales staging/locales
+          Copy-Item README.md staging/
+          Copy-Item README.ru.md staging/
+          Copy-Item LICENSE-MIT staging/
+          New-Item -ItemType Directory -Force -Path dist
+          Compress-Archive -Path staging/* -DestinationPath dist/statcraft-windows-arm64.zip
+
+          # 2. Inno Setup Installer (ARM64)
+          $isccArgs = @(
+            "/DTargetArch=arm64",
+            "/DBinaryPath=..\..\target\aarch64-pc-windows-msvc\release\statcraft_app.exe",
+            "packaging/windows/installer.iss"
+          )
+          if (Get-Command iscc -ErrorAction SilentlyContinue) {
+            iscc @isccArgs
+          } elseif (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") {
+            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" @isccArgs
+          } elseif (Test-Path "C:\Program Files\Inno Setup 6\ISCC.exe") {
+            & "C:\Program Files\Inno Setup 6\ISCC.exe" @isccArgs
+          } else {
+            choco install innosetup --no-progress -y
+            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" @isccArgs
+          }
+
+      - name: Upload Windows ARM64 Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: statcraft-windows-arm64
+          path: |
+            dist/statcraft-windows-arm64.zip
+            dist/statcraft-windows-arm64-installer.exe
           if-no-files-found: error
 
   build-linux:
@@ -287,7 +342,7 @@ jobs:
 
   publish-release:
     name: Publish GitHub Release
-    needs: [build-windows, build-linux, build-macos-arm64, build-macos-x64]
+    needs: [build-windows, build-windows-arm64, build-linux, build-macos-arm64, build-macos-x64]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     steps:

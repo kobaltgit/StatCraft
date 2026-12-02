@@ -95,7 +95,7 @@ export function DownloadButton({
         <div>
           <div className="flex items-center gap-1.5 px-2 text-xs font-semibold text-white mb-1">
             {renderOsIcon('windows', 'w-3.5 h-3.5 text-blue-400 shrink-0')}
-            <span>Windows (x64)</span>
+            <span>Windows (x64 &amp; ARM64)</span>
           </div>
           <div className="space-y-0.5">
             {windowsAssets.map((asset) => (

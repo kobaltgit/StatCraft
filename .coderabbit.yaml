@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  assessment: true
+
+  path_filters:
+    - "!**/target/**"
+    - "!Cargo.lock"
+    - "!**/node_modules/**"
+    - "!**/.next/**"
+    - "!docs/IBM_SPSS_Statistics_Algorithms.pdf"
+    - "!specs/**"
+    - "!.specify/**"
+
+  path_instructions:
+    - path: "crates/**"
+      instructions: |
+        - Enforce 100% Safe Rust (no `unsafe`) and zero panics in non-test code (no `unwrap()`, `expect()`, `panic!()`, `unreachable!()`, `todo!()`, `unimplemented!()`).
+        - Verify strict downward architectural layering: L0 (statcraft_io) -> L1 (statcraft_core) -> L2 (statcraft_algo) -> L4 (statcraft_reporting) -> L5 (statcraft_syntax) -> L6 (statcraft_app).
+        - Ensure all Cargo build/test commands respect the `-j 1` Resource Guard.
+
+    - path: "crates/statcraft_app/src/**"
+      instructions: |
+        - Enforce Zero-Hardcode i18n: all user-facing strings, labels, and table headers must use Fluent `t!(...)` keys from `locales/en.ftl` and `locales/ru.ftl`.
+        - Enforce Vector-First UI: no emoji or unsupported Unicode symbols (`●`, `•`, `✓`, `✔`, `✕`, `✖`, etc.) that cause tofu squares in egui.
+        - Dialogs must use `DialogKit` (`DialogShell`, `VariablePicker`, `TransferButton`, `DialogActionBar`, `GroupBox`) rather than raw `ui.button` OK/Cancel controls.
+        - Respect file size limits (500 lines for dialogs/output_view, 1000 lines for editors, 1500 lines for `app.rs`).
+
+    - path: "crates/statcraft_algo/**"
+      instructions: |
+        - Ensure clean-room numerical stability (handle NaN, empty inputs, zero variance, and singular matrices via `Result`) and verify Golden Oracle tolerances (`<= 1e-6`).
+
+    - path: "website/src/**"
+      instructions: |
+        - Check Next.js App Router / React / TypeScript strict typing, SSR safety (`typeof window`), and English/Russian UI parity.
+
+  tools:
+    clippy:
+      enabled: true
+    gitleaks:
+      enabled: true
+    markdownlint:
+      enabled: true
+
+chat:
+  auto_reply: true
