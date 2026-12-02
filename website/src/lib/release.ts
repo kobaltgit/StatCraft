@@ -33,126 +33,46 @@ export function getAssetDownloadUrl(tagName: string, assetName: string): string 
   return `https://github.com/${GITHUB_REPO}/releases/download/${tagName}/${assetName}`;
 }
 
+type AssetTuple = [
+  name: string,
+  os: ReleaseAsset['os'],
+  kind: ReleaseAsset['kind'],
+  arch: ReleaseAsset['arch'],
+  labelEn: string,
+  labelRu: string,
+  badge: string,
+  recommended?: boolean,
+];
+
+const STANDARD_ASSET_SPECS: AssetTuple[] = [
+  ['statcraft-windows-x64-installer.exe', 'windows', 'installer', 'x64', 'Windows x64 Installer (Setup .exe)', 'Установщик Windows x64 (Setup .exe)', '.exe', true],
+  ['statcraft-windows-x64.zip', 'windows', 'portable', 'x64', 'Windows x64 Portable (.zip)', 'Портативная сборка Windows x64 (.zip)', '.zip'],
+  ['statcraft-windows-arm64-installer.exe', 'windows', 'installer', 'arm64', 'Windows ARM64 Installer (Setup .exe)', 'Установщик Windows ARM64 (Setup .exe)', '.exe', true],
+  ['statcraft-windows-arm64.zip', 'windows', 'portable', 'arm64', 'Windows ARM64 Portable (.zip)', 'Портативная сборка Windows ARM64 (.zip)', '.zip'],
+  ['statcraft-macos-arm64.dmg', 'macos', 'dmg', 'arm64', 'macOS Apple Silicon (M1/M2/M3/M4 .dmg)', 'macOS Apple Silicon (M1/M2/M3/M4 .dmg)', '.dmg', true],
+  ['statcraft-macos-arm64.tar.gz', 'macos', 'portable', 'arm64', 'macOS Apple Silicon Portable (.tar.gz)', 'macOS Apple Silicon Portable (.tar.gz)', '.tar.gz'],
+  ['statcraft-macos-x64.dmg', 'macos', 'dmg', 'x64', 'macOS Intel (.dmg)', 'macOS Intel (.dmg)', '.dmg'],
+  ['statcraft-macos-x64.tar.gz', 'macos', 'portable', 'x64', 'macOS Intel Portable (.tar.gz)', 'macOS Intel Portable (.tar.gz)', '.tar.gz'],
+  ['statcraft-linux-x64.deb', 'linux', 'deb', 'x64', 'Linux Debian / Ubuntu (.deb)', 'Linux Debian / Ubuntu (.deb)', '.deb', true],
+  ['statcraft-linux-x64.AppImage', 'linux', 'portable', 'x64', 'Linux Universal (.AppImage)', 'Linux Универсальный (.AppImage)', '.AppImage'],
+  ['statcraft-linux-x64.tar.gz', 'linux', 'portable', 'x64', 'Linux Portable (.tar.gz)', 'Linux Портативный архив (.tar.gz)', '.tar.gz'],
+];
+
 /**
  * Builds the standard matrix of release assets conforming to .github/workflows/release.yml
  */
 export function buildStandardAssets(tagName: string): ReleaseAsset[] {
-  return [
-    {
-      name: 'statcraft-windows-x64-installer.exe',
-      downloadUrl: getAssetDownloadUrl(tagName, 'statcraft-windows-x64-installer.exe'),
-      os: 'windows',
-      kind: 'installer',
-      arch: 'x64',
-      labelEn: 'Windows x64 Installer (Setup .exe)',
-      labelRu: 'Установщик Windows x64 (Setup .exe)',
-      badge: '.exe',
-      recommended: true,
-    },
-    {
-      name: 'statcraft-windows-x64.zip',
-      downloadUrl: getAssetDownloadUrl(tagName, 'statcraft-windows-x64.zip'),
-      os: 'windows',
-      kind: 'portable',
-      arch: 'x64',
-      labelEn: 'Windows x64 Portable (.zip)',
-      labelRu: 'Портативная сборка Windows x64 (.zip)',
-      badge: '.zip',
-    },
-    {
-      name: 'statcraft-windows-arm64-installer.exe',
-      downloadUrl: getAssetDownloadUrl(tagName, 'statcraft-windows-arm64-installer.exe'),
-      os: 'windows',
-      kind: 'installer',
-      arch: 'arm64',
-      labelEn: 'Windows ARM64 Installer (Setup .exe)',
-      labelRu: 'Установщик Windows ARM64 (Setup .exe)',
-      badge: '.exe',
-      recommended: true,
-    },
-    {
-      name: 'statcraft-windows-arm64.zip',
-      downloadUrl: getAssetDownloadUrl(tagName, 'statcraft-windows-arm64.zip'),
-      os: 'windows',
-      kind: 'portable',
-      arch: 'arm64',
-      labelEn: 'Windows ARM64 Portable (.zip)',
-      labelRu: 'Портативная сборка Windows ARM64 (.zip)',
-      badge: '.zip',
-    },
-    {
-      name: 'statcraft-macos-arm64.dmg',
-      downloadUrl: getAssetDownloadUrl(tagName, 'statcraft-macos-arm64.dmg'),
-      os: 'macos',
-      kind: 'dmg',
-      arch: 'arm64',
-      labelEn: 'macOS Apple Silicon (M1/M2/M3/M4 .dmg)',
-      labelRu: 'macOS Apple Silicon (M1/M2/M3/M4 .dmg)',
-      badge: '.dmg',
-      recommended: true,
-    },
-    {
-      name: 'statcraft-macos-arm64.tar.gz',
-      downloadUrl: getAssetDownloadUrl(tagName, 'statcraft-macos-arm64.tar.gz'),
-      os: 'macos',
-      kind: 'portable',
-      arch: 'arm64',
-      labelEn: 'macOS Apple Silicon Portable (.tar.gz)',
-      labelRu: 'macOS Apple Silicon Portable (.tar.gz)',
-      badge: '.tar.gz',
-    },
-    {
-      name: 'statcraft-macos-x64.dmg',
-      downloadUrl: getAssetDownloadUrl(tagName, 'statcraft-macos-x64.dmg'),
-      os: 'macos',
-      kind: 'dmg',
-      arch: 'x64',
-      labelEn: 'macOS Intel (.dmg)',
-      labelRu: 'macOS Intel (.dmg)',
-      badge: '.dmg',
-    },
-    {
-      name: 'statcraft-macos-x64.tar.gz',
-      downloadUrl: getAssetDownloadUrl(tagName, 'statcraft-macos-x64.tar.gz'),
-      os: 'macos',
-      kind: 'portable',
-      arch: 'x64',
-      labelEn: 'macOS Intel Portable (.tar.gz)',
-      labelRu: 'macOS Intel Portable (.tar.gz)',
-      badge: '.tar.gz',
-    },
-    {
-      name: 'statcraft-linux-x64.deb',
-      downloadUrl: getAssetDownloadUrl(tagName, 'statcraft-linux-x64.deb'),
-      os: 'linux',
-      kind: 'deb',
-      arch: 'x64',
-      labelEn: 'Linux Debian / Ubuntu (.deb)',
-      labelRu: 'Linux Debian / Ubuntu (.deb)',
-      badge: '.deb',
-      recommended: true,
-    },
-    {
-      name: 'statcraft-linux-x64.AppImage',
-      downloadUrl: getAssetDownloadUrl(tagName, 'statcraft-linux-x64.AppImage'),
-      os: 'linux',
-      kind: 'portable',
-      arch: 'x64',
-      labelEn: 'Linux Universal (.AppImage)',
-      labelRu: 'Linux Универсальный (.AppImage)',
-      badge: '.AppImage',
-    },
-    {
-      name: 'statcraft-linux-x64.tar.gz',
-      downloadUrl: getAssetDownloadUrl(tagName, 'statcraft-linux-x64.tar.gz'),
-      os: 'linux',
-      kind: 'portable',
-      arch: 'x64',
-      labelEn: 'Linux Portable (.tar.gz)',
-      labelRu: 'Linux Портативный архив (.tar.gz)',
-      badge: '.tar.gz',
-    },
-  ];
+  return STANDARD_ASSET_SPECS.map(([name, os, kind, arch, labelEn, labelRu, badge, recommended]) => ({
+    name,
+    downloadUrl: getAssetDownloadUrl(tagName, name),
+    os,
+    kind,
+    arch,
+    labelEn,
+    labelRu,
+    badge,
+    ...(recommended ? { recommended } : {}),
+  }));
 }
 
 export const FALLBACK_RELEASE: ReleaseData = {

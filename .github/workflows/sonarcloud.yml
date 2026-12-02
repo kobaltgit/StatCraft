@@ -69,5 +69,5 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
           args: >
-            "-Dsonar.rust.clippy.reportPaths=clippy-report.json"
+            "-Dsonar.rust.clippyReport.reportPaths=clippy-report.json"
             "-Dsonar.rust.lcov.reportPaths=lcov.info"

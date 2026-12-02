@@ -44,19 +44,22 @@ export async function GET() {
     const tagName = data.tag_name || FALLBACK_RELEASE.tagName;
     const version = tagName.replace(/^v/, '');
 
-    // Match raw assets with standard metadata or enrich standard assets with actual URLs/sizes
+    // Match raw assets with standard metadata, omitting assets not published in the fetched release
     const standardAssets = buildStandardAssets(tagName);
-    const enrichedAssets: ReleaseAsset[] = standardAssets.map((std) => {
+    const matchedAssets: ReleaseAsset[] = standardAssets.flatMap((std) => {
       const remote = data.assets?.find((a) => a.name.toLowerCase() === std.name.toLowerCase());
-      if (remote) {
-        return {
+      if (!remote) {
+        return [];
+      }
+      return [
+        {
           ...std,
           downloadUrl: remote.browser_download_url,
           size: remote.size,
-        };
-      }
-      return std;
+        },
+      ];
     });
+    const enrichedAssets: ReleaseAsset[] = matchedAssets.length > 0 ? matchedAssets : standardAssets;
 
     const releaseData: ReleaseData = {
       tagName,
