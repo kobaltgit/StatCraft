@@ -1579,6 +1579,20 @@
   - [x] Автоматические тесты инвариантов: `test_turf_stage3_output_invariants_and_export` в `output_viewer_invariants/turf.rs`;
   - [x] Обновление `docs/parity-checklist.md` (`Analyze > Descriptive Statistics > TURF Analysis` | `stat.turf` | `Done`), прохождение `cargo run -p xtask -j 1 -- parity`.
 
+## 91. Кросс-компиляция Windows ARM64, CodeRabbit, SonarQube Cloud и релиз v0.4.11 (`specs/038-windows-arm64-ci-and-release`)
+- [x] **Windows ARM64 (`aarch64-pc-windows-msvc`):**
+  - [x] Параметризация `packaging/windows/installer.iss` (`TargetArch`, `BinaryPath`) для нативных ARM64-установщиков (`ArchitecturesAllowed=arm64`);
+  - [x] Добавление джобы кросс-компиляции `build-windows-arm64` в `.github/workflows/release.yml` (`statcraft-windows-arm64.zip` и `statcraft-windows-arm64-installer.exe`);
+  - [x] Добавление джобы `check-windows-arm64` в `.github/workflows/ci.yml` для проверки сборки под ARM64 на каждом PR;
+  - [x] Обновление матрицы загрузок и автоопределения Windows ARM64 (`userAgentData`) на сайте (`website/src/lib/release.ts`, `use-release.ts`, `download-button.tsx`).
+- [x] **Контроль качества PR (CodeRabbit & SonarQube Cloud):**
+  - [x] Создание `.coderabbit.yaml` (Schema v2) с правилами Safe Rust, Zero-Panic, `DialogKit`, Zero-Hardcode i18n и Vector-First UI;
+  - [x] Создание `sonar-project.properties` (раздельные `sonar.sources` и `sonar.tests`) и `.github/workflows/sonarcloud.yml` (`clippy` JSON + `cargo-llvm-cov` LCOV, `SONAR_TOKEN`);
+  - [x] Подключение приложений на GitHub/SonarCloud и добавление бейджей качества в `README.md` и `README.ru.md`.
+- [x] **Релиз v0.4.11 и DoD:**
+  - [x] Синхронизация версии `0.4.11` в `Cargo.toml`, `installer.iss`, `Info.plist`, `control`, `release.yml`, `website/src/lib/release.ts`;
+  - [x] Обновление `CHANGELOG.md`, `RELEASE_NOTES.md`, `docs/CHECKLIST.md` и двуязычной хроники (`docs/CHRONICLE.md`, `docs/CHRONICLE.en.md`).
+
 
 ## 20. Планы будущих релизов (Backlog / Planned Features)
 - [ ] Мультимониторный режим рабочего пространства (Multi-Monitor Viewports & Pop-out Tabs):

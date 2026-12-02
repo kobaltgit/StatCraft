@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.4.11] - 2026-12-02
+
+### Added
+- **Windows ARM64 Native Builds (`aarch64-pc-windows-msvc`, Spec 038):**
+  - Added automated Windows ARM64 cross-compilation job (`build-windows-arm64`) to `.github/workflows/release.yml`, publishing both Portable ZIP (`statcraft-windows-arm64.zip`) and native ARM64 Inno Setup installer (`statcraft-windows-arm64-installer.exe`).
+  - Parameterized `packaging/windows/installer.iss` (`TargetArch` / `BinaryPath`) to enforce `ArchitecturesAllowed=arm64` and `ArchitecturesInstallIn64BitMode=arm64` on ARM64 installers while preserving `x64compatible` defaults.
+  - Added `check-windows-arm64` cross-compilation check to `.github/workflows/ci.yml` so every Pull Request verifies `aarch64-pc-windows-msvc` compilation.
+  - Updated `website/` release matrix (`release.ts`, `use-release.ts`, `download-button.tsx`) with Windows ARM64 downloads and Chromium `userAgentData` high-entropy architecture auto-detection.
+- **Automated PR Review & Static Analysis (CodeRabbit & SonarQube Cloud):**
+  - Added `.coderabbit.yaml` (schema v2) tailored to StatCraft's Safe Rust, Zero-Panic, `DialogKit`, Zero-Hardcode i18n, and Vector-First UI rules.
+  - Added `sonar-project.properties` and `.github/workflows/sonarcloud.yml` running `cargo clippy` JSON diagnostics and `cargo-llvm-cov` LCOV coverage upload to SonarQube Cloud (`kobaltgit_StatCraft`), plus README status badges.
+
+---
+
 ## [0.4.10] - 2026-11-26
 
 ### Added

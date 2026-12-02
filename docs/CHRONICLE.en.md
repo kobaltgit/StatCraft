@@ -4668,3 +4668,22 @@ Implemented Stage 3 (Output Viewer Pivot Tables, vector Reach & Frequency chart 
    * Updated `docs/FEATURES.md`, `docs/FEATURES_RU.md`, `docs/ROADMAP.md`, `docs/ROADMAP.en.md`, `docs/CHECKLIST.md`, and both chronicles;
    * Passed all Quality Gate checks (`file-guard`, `design-guard`, `layers`, `clippy`, `cargo test`).
 
+---
+
+### Phase 131: Windows ARM64 Cross-Compilation, CodeRabbit & SonarQube Cloud Integration, and v0.4.11 Release Prep (`specs/038-windows-arm64-ci-and-release`)
+*Time: December 2, 2026, 11:33 (~25 minutes)*
+
+Following community feedback from a Windows on ARM user and per `specs/038-windows-arm64-ci-and-release`, implemented native **Windows ARM64 (`aarch64-pc-windows-msvc`)** cross-compilation, integrated **CodeRabbit** and **SonarQube Cloud**, and bumped the release version to **`0.4.11`**:
+1. **Windows ARM64 Build & Packaging:**
+   * Added `build-windows-arm64` job to `.github/workflows/release.yml` on `windows-latest` targeting `aarch64-pc-windows-msvc`, packaging both `statcraft-windows-arm64.zip` and `statcraft-windows-arm64-installer.exe`;
+   * Parameterized `packaging/windows/installer.iss` via `TargetArch` / `BinaryPath` preprocessor directives (`ArchitecturesAllowed=arm64` and `ArchitecturesInstallIn64BitMode=arm64` for ARM64 builds);
+   * Added `check-windows-arm64` cross-check job to `.github/workflows/ci.yml` (`cargo check --package statcraft_app --target aarch64-pc-windows-msvc -j 1`) for every Pull Request;
+   * Updated `website/` (`release.ts`, `use-release.ts`, `download-button.tsx`) with Windows ARM64 assets and Chromium `navigator.userAgentData` high-entropy architecture detection.
+2. **CodeRabbit & SonarQube Cloud:**
+   * Added `.coderabbit.yaml` (Schema v2) enforcing Safe Rust, Zero-Panic, `DialogKit`, Zero-Hardcode i18n, and Vector-First UI checks;
+   * Added `sonar-project.properties` (with disjoint `sonar.sources` and `sonar.tests` for `kobaltgit_StatCraft`) and `.github/workflows/sonarcloud.yml` (`cargo clippy` JSON diagnostics, `cargo-llvm-cov` LCOV coverage upload, and `SONAR_TOKEN` gate);
+   * Added SonarCloud Quality Gate Status and CodeRabbit Pull Request Reviews badges to `README.md` and `README.ru.md`.
+3. **Version `0.4.11` Synchronization & DoD:**
+   * Synchronized version `0.4.11` across `Cargo.toml`, `packaging/windows/installer.iss`, `packaging/macos/Info.plist`, `packaging/linux/control`, `.github/workflows/release.yml`, `website/src/lib/release.ts`, `CHANGELOG.md`, and `RELEASE_NOTES.md`;
+   * Verified full local `cargo run -p xtask -j 1 -- ci` Quality Gate and `website/` production build.
+
