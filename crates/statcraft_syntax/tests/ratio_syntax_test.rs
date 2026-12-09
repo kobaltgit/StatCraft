@@ -94,4 +94,47 @@ fn test_ratio_command_enabled_requires_two_numeric_vars() {
 
     let ds_two_num = make_test_ds();
     assert!(cmd.enabled(Some(&ds_two_num)));
+    assert_eq!(cmd.id(), "stat.ratio");
+    assert!(cmd.specs().is_object());
+}
+
+#[test]
+fn test_ratio_syntax_all_keywords_and_error_paths() {
+    let ds = make_test_ds();
+    let sps = "RATIO STATISTICS appraise WITH price BY county (NOSORT)\n  /MISSING=EXCLUDE\n  /OUTFILE('out.csv') = MIN MAX RANGE STDDEV MDCOV MNCOV WGTMEAN WCOC(10) BCOC((0.5,1.5))\n  /PRINT = MIN MAX RANGE STDDEV MDCOV MNCOV WGTMEAN PRD.";
+    let blocks = SyntaxLexer::split_commands(sps).expect("lex");
+    let parsed = SyntaxParser::parse_command(&blocks[0]).expect("parse");
+    let mapped = map_stat_command(&parsed, Some(&ds))
+        .expect("map")
+        .expect("stat.ratio");
+    assert_eq!(mapped.1["group_sort"], "Nosort");
+    assert_eq!(mapped.1["missing"], "Exclude");
+    assert_eq!(mapped.1["print_stats"]["min"], true);
+    assert_eq!(mapped.1["print_stats"]["max"], true);
+    assert_eq!(mapped.1["print_stats"]["range"], true);
+    assert_eq!(mapped.1["print_stats"]["std_dev"], true);
+    assert_eq!(mapped.1["print_stats"]["mdcov"], true);
+    assert_eq!(mapped.1["print_stats"]["mncov"], true);
+    assert_eq!(mapped.1["print_stats"]["weighted_mean"], true);
+
+    let opts: statcraft_algo::RatioOptions = serde_json::from_value(mapped.1.clone()).unwrap();
+    let regen = RatioCommand::to_sps(&opts);
+    assert!(regen.contains("NOSORT"));
+    assert!(regen.contains("/OUTFILE('out.csv')"));
+
+    // CommandBus error paths
+    let mut bus = CommandBus::with_defaults();
+    let mut no_ds: Option<DataSet> = None;
+    assert!(bus
+        .execute("stat.ratio", &mut no_ds, mapped.1.clone())
+        .is_err());
+
+    let mut ds_opt = Some(ds);
+    assert!(bus
+        .execute(
+            "stat.ratio",
+            &mut ds_opt,
+            serde_json::json!({"numerator": "missing_var", "denominator": "price"})
+        )
+        .is_err());
 }

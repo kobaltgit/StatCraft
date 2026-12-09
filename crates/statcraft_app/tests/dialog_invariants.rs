@@ -858,3 +858,83 @@ fn test_headless_render_ratio_dialog() {
     assert!(state.is_open);
     assert!(state.show_statistics);
 }
+
+#[test]
+fn test_ratio_dialog_configured_state_outfile_modes_and_reset() {
+    use statcraft_algo::{RatioGroupSort, RatioMissingMode, RatioRequestedStats};
+    use statcraft_app::dialogs::{
+        render_ratio_dialog, RatioDialogAction, RatioDialogState, RatioOutfileMode,
+    };
+
+    let ctx = egui::Context::default();
+    let ds = create_test_dataset();
+    let mut state = RatioDialogState {
+        is_open: true,
+        show_statistics: true,
+        numerator: Some("salary".to_string()),
+        denominator: Some("age".to_string()),
+        group_var: Some("gender".to_string()),
+        target_num_selected: true,
+        target_denom_selected: true,
+        target_group_selected: true,
+        group_sort: RatioGroupSort::Nosort,
+        display_results: true,
+        save_results: true,
+        outfile_mode: RatioOutfileMode::Dataset,
+        outfile_dataset_name: "MyRatio".to_string(),
+        outfile_file_path: "out.csv".to_string(),
+        missing: RatioMissingMode::Include,
+        ci_level_str: "90".to_string(),
+        stats: RatioRequestedStats {
+            median: true,
+            mean: true,
+            weighted_mean: true,
+            ci: true,
+            aad: true,
+            cod: true,
+            prd: true,
+            mdcov: true,
+            mncov: true,
+            std_dev: true,
+            range: true,
+            min: true,
+            max: true,
+            wcoc_percents: vec![10.0, 20.0],
+            bcoc_intervals: vec![(0.8, 1.2)],
+        },
+        selected_wcoc_idx: Some(0),
+        selected_bcoc_idx: Some(0),
+        ..Default::default()
+    };
+
+    let _ = ctx.run(Default::default(), |ctx| {
+        let action = render_ratio_dialog(ctx, Some(&ds), &mut state);
+        assert!(matches!(action, RatioDialogAction::None));
+    });
+
+    // Switch to File mode and render again
+    state.outfile_mode = RatioOutfileMode::File;
+    let _ = ctx.run(Default::default(), |ctx| {
+        let action = render_ratio_dialog(ctx, Some(&ds), &mut state);
+        assert!(matches!(action, RatioDialogAction::None));
+    });
+
+    let opts = state.to_options().expect("should build RatioOptions");
+    assert_eq!(opts.numerator, "salary");
+    assert_eq!(opts.denominator, "age");
+    assert_eq!(opts.group_var.as_deref(), Some("gender"));
+    assert_eq!(opts.ci_level, 90.0);
+    assert_eq!(opts.outfile.as_ref().unwrap().target, "out.csv");
+
+    state.reset();
+    assert!(state.is_open);
+    assert!(state.numerator.is_none());
+    assert!(state.to_options().is_none());
+
+    // Rendering with None dataset closes dialog cleanly
+    let _ = ctx.run(Default::default(), |ctx| {
+        let action = render_ratio_dialog(ctx, None, &mut state);
+        assert!(matches!(action, RatioDialogAction::None));
+    });
+    assert!(!state.is_open);
+}
