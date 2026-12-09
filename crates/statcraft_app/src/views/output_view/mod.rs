@@ -28,6 +28,7 @@ pub mod tables_nonparam;
 pub mod tables_nonparam_related;
 pub mod tables_partial_corr;
 pub mod tables_programmability;
+pub mod tables_ratio;
 pub mod tables_regression;
 pub mod tables_reliability;
 pub mod tables_reports;
@@ -78,6 +79,7 @@ pub use tables_nonparam::{mann_whitney_to_tsv, render_spss_mann_whitney_tables};
 pub use tables_nonparam_related::{related_samples_to_tsv, render_spss_related_samples_tables};
 pub use tables_partial_corr::{partial_corr_to_tsv, render_spss_partial_corr_tables};
 pub use tables_programmability::{programmability_to_tsv, render_spss_programmability_tables};
+pub use tables_ratio::{ratio_to_tsv, render_spss_ratio, RatioOutputItem};
 pub use tables_regression::{regression_to_tsv, render_spss_linear_regression};
 pub use tables_reliability::{reliability_to_tsv, render_spss_reliability};
 pub use tables_reports::{
@@ -115,6 +117,7 @@ pub fn extract_item_tsv(kind: &OutputItemKind) -> Option<String> {
         OutputItemKind::TwoRelatedSamples(results) => Some(related_samples_to_tsv(results)),
         OutputItemKind::LinearRegression(res) => Some(regression_to_tsv(res)),
         OutputItemKind::TheilSen(item) => Some(theil_sen_to_tsv(item)),
+        OutputItemKind::Ratio(item) => Some(ratio_to_tsv(item)),
         OutputItemKind::DemingRegression(item) => Some(deming_regression_to_tsv(item)),
         OutputItemKind::Turf(item) => Some(turf_to_tsv(item)),
         OutputItemKind::PartialCorrelations(res) => Some(partial_corr_to_tsv(res)),

@@ -4379,3 +4379,24 @@
    * Версия `0.4.11` синхронизирована в `Cargo.toml`, `packaging/windows/installer.iss`, `packaging/macos/Info.plist`, `packaging/linux/control`, `.github/workflows/release.yml`, `website/src/lib/release.ts`, `CHANGELOG.md` и `RELEASE_NOTES.md`;
    * Пройдены локальные проверки `cargo run -p xtask -j 1 -- ci` и сборка `website/`.
 
+
+---
+
+### Фаза 132: Статистики отношений (`RATIO STATISTICS`), база спецификаций SPSS 27 и полировка верстки `RatioDialog` (`specs/039-ratio-statistics`)
+*Время: 9 декабря 2026, 22:55 (~35 минут)*
+
+По спецификации IBM SPSS Statistics 27 (`docs/spss27/`) и стандарту Spec-Kit (`specs/039-ratio-statistics`) реализована, отлажена и задокументирована процедура **Ratio Statistics (`stat.ratio`)**:
+1. **Корпус спецификаций IBM SPSS Statistics 27 (`docs/spss27/`):**
+   * Загружены и проиндексированы 10 официальных англоязычных PDF-руководств SPSS 27 (`Algorithms`, `Command Syntax Reference`, `Core System User's Guide`, `Statistics Base`, `Advanced Statistics`, `Forecasting`, `Decision Trees`, `Complex Samples`, `Exact Tests`, `GPL Reference Guide`);
+   * Извлечены постраничные текстовые дампы и оглавления (`.toc.md`) в `docs/spss27/txt/` (исключено из git), сформирован план волн дальнейшего развития и бриф расследования в `craft-anything`.
+2. **Математическое ядро L2 (`crates/statcraft_algo/src/ratio/`):**
+   * Реализованы модули `types.rs`, `ci.rs`, `outfile.rs`, `engine.rs`, `mod.rs` на 100% Safe Rust без паник;
+   * Поддержаны `Median`, `Mean`, `Weighted Mean`, доверительные интервалы `CIN` ($t$-ДИ для среднего, непараметрический биномиальный ДИ медианы с фактическим покрытием, Delta-метод для взвешенного среднего), `Min`, `Max`, `Range`, `SD`, `AAD`, `COD`, `MDCOV`, `MNCOV`, `PRD` (индекс регрессивности), `WCOC`, `BCOC`, группировка `BY` (`Ascending`/`Descending`/`Nosort`), округление весов `WEIGHT BY`, режимы `MISSING` и синтез `DataSet` для `/OUTFILE`;
+   * Пройдены тесты Golden Oracle (`crates/statcraft_algo/tests/ratio_oracle_test.rs`) с точностью $\le 10^{-6}$.
+3. **Команда движка L5 (`statcraft_syntax`) и интерфейс L6 (`statcraft_app`):**
+   * Зарегистрирована команда `RatioCommand` (`stat.ratio`) с полным `.sps` round-trip (`/PRINT` и `/OUTFILE`) в `ratio_cmd.rs` и `mappers/stats/ratio.rs`;
+   * Реализован диалог `RatioDialog` (`DialogKit`), поддиалог `Statistics...`, таблицы Output Viewer (`tables_ratio/`), экспорт `/OUTFILE` в новую вкладку датасета или файл `.csv`/`.stc`, а также полная локализация в `locales/en.ftl` и `locales/ru.ftl`;
+   * Устранены дефекты верстки `RatioDialog` (фиксированные ширины колонок в `DialogShell::standard`, компактные однострочные слоты переменных `24 px` с усечением и тултипом, вертикальный блок сортировки групп, ровная кнопка `Статистика...` 90×24 px).
+4. **Верификация и документация:**
+   * Обновлены `docs/SPSS_ALGORITHMS_AUDIT*.md` (Блок 24), `docs/FEATURES*.md`, `docs/ROADMAP*.md`, `docs/parity-checklist.md` и хроника;
+   * Пройден полный Quality Gate `cargo run -p xtask -j 1 -- ci`.

@@ -837,3 +837,24 @@ fn test_bootstrap_dialog_state_and_headless_render() {
     assert!(state.enabled);
     assert!(state.to_json().is_some());
 }
+
+#[test]
+fn test_headless_render_ratio_dialog() {
+    use statcraft_app::dialogs::{render_ratio_dialog, RatioDialogAction, RatioDialogState};
+
+    let ctx = egui::Context::default();
+    let ds = create_test_dataset();
+    let mut state = RatioDialogState {
+        is_open: true,
+        show_statistics: true,
+        ..Default::default()
+    };
+
+    let _ = ctx.run(Default::default(), |ctx| {
+        let action = render_ratio_dialog(ctx, Some(&ds), &mut state);
+        assert!(matches!(action, RatioDialogAction::None));
+    });
+
+    assert!(state.is_open);
+    assert!(state.show_statistics);
+}

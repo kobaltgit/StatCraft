@@ -4687,3 +4687,24 @@ Following community feedback from a Windows on ARM user and per `specs/038-windo
    * Synchronized version `0.4.11` across `Cargo.toml`, `packaging/windows/installer.iss`, `packaging/macos/Info.plist`, `packaging/linux/control`, `.github/workflows/release.yml`, `website/src/lib/release.ts`, `CHANGELOG.md`, and `RELEASE_NOTES.md`;
    * Verified full local `cargo run -p xtask -j 1 -- ci` Quality Gate and `website/` production build.
 
+
+---
+
+### Phase 132: Ratio Statistics (`RATIO STATISTICS`), IBM SPSS 27 Specification Corpus & `RatioDialog` Layout Polish (`specs/039-ratio-statistics`)
+*Time: December 9, 2026, 22:55 (~35 minutes)*
+
+Implemented, verified, and documented the **Ratio Statistics (`stat.ratio`)** procedure per the IBM SPSS Statistics 27 specification (`docs/spss27/`) and Spec-Kit (`specs/039-ratio-statistics`):
+1. **IBM SPSS Statistics 27 Specification Corpus (`docs/spss27/`):**
+   * Downloaded and indexed 10 official English SPSS 27 PDF manuals (`Algorithms`, `Command Syntax Reference`, `Core System User's Guide`, `Statistics Base`, `Advanced Statistics`, `Forecasting`, `Decision Trees`, `Complex Samples`, `Exact Tests`, `GPL Reference Guide`);
+   * Extracted page-indexed text dumps and `.toc.md` tables of contents into `docs/spss27/txt/` (gitignored), establishing the Craft Anything clean-room investigation brief and multi-wave implementation plan.
+2. **L2 Mathematical Core (`crates/statcraft_algo/src/ratio/`):**
+   * Implemented `types.rs`, `ci.rs`, `outfile.rs`, `engine.rs`, and `mod.rs` in 100% Safe Rust with zero panics;
+   * Added `Median`, `Mean`, `Weighted Mean`, `CIN` confidence intervals ($t$-CI for mean, nonparametric Binomial CI for median with actual coverage, Delta-method CI for weighted mean), `Min`, `Max`, `Range`, `SD`, `AAD`, `COD`, `MDCOV`, `MNCOV`, `PRD` (Price-Related Differential), `WCOC`, `BCOC`, `BY` grouping (`Ascending`/`Descending`/`Nosort`), `WEIGHT BY` integer rounding, `MISSING=EXCLUDE|INCLUDE`, and `/OUTFILE` `DataSet` synthesis;
+   * Verified all metrics in `crates/statcraft_algo/tests/ratio_oracle_test.rs` against Golden Oracle ($\le 10^{-6}$).
+3. **L5 Engine Command (`statcraft_syntax`) & L6 UI (`statcraft_app`):**
+   * Registered `RatioCommand` (`stat.ratio`) with full `.sps` round-trip (`/PRINT` and `/OUTFILE`) in `ratio_cmd.rs` and `mappers/stats/ratio.rs`;
+   * Built `RatioDialog` (`DialogKit`), `Statistics...` subdialog, Output Viewer pivot tables (`tables_ratio/`), `/OUTFILE` new dataset tab / `.csv`/`.stc` export, and full Fluent localization (`locales/en.ftl`, `locales/ru.ftl`);
+   * Fixed `RatioDialog` layout alignment (explicit column widths inside `DialogShell::standard`, compact `24 px` single-line variable slots with truncation + hover tooltip, vertical group sort controls, and crisp `90×24 px` `Statistics...` sidebar button).
+4. **Verification & Documentation:**
+   * Updated `docs/SPSS_ALGORITHMS_AUDIT*.md` (Block 24), `docs/FEATURES*.md`, `docs/ROADMAP*.md`, `docs/parity-checklist.md`, and both chronicles;
+   * Passed full `cargo run -p xtask -j 1 -- ci` Quality Gate.

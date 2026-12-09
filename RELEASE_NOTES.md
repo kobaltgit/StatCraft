@@ -1,4 +1,4 @@
-# StatCraft v0.4.11
+# StatCraft v0.4.12
 
 [English](#english) | [Русский](#русский)
 
@@ -7,27 +7,30 @@
 <a name="english"></a>
 ## English
 
-StatCraft v0.4.11 introduces **official Windows ARM64 (`aarch64-pc-windows-msvc`) release builds**, expanding native support for Windows on ARM devices (Snapdragon / Copilot+ PCs), alongside **CodeRabbit** AI pull-request reviews and **SonarQube Cloud** continuous static analysis & coverage tracking.
+StatCraft v0.4.12 introduces **Ratio Statistics (`RATIO STATISTICS` / `stat.ratio`)** with full **IBM SPSS Statistics 27** mathematical, syntax, and UI parity — completing the core descriptive statistics suite alongside `/OUTFILE` dataset/file export and polished `DialogKit` layout alignment.
 
-### 🖥️ Native Windows ARM64 Support (`aarch64-pc-windows-msvc`)
-* **Automated ARM64 Cross-Compilation in CI & Releases:**
-  * Every GitHub Release now automatically builds and publishes both **Windows ARM64 Portable (`statcraft-windows-arm64.zip`)** and a native **Windows ARM64 Installer (`statcraft-windows-arm64-installer.exe`)** alongside existing Windows x64, macOS (ARM64 / Intel), and Linux (x64) packages.
-  * Parameterized `packaging/windows/installer.iss` with `ArchitecturesAllowed=arm64` / `ArchitecturesInstallIn64BitMode=arm64` for native ARM64 installation without x64 emulation overhead.
-  * Added a dedicated `check-windows-arm64` job to `.github/workflows/ci.yml` to verify `aarch64-pc-windows-msvc` compilation on every Pull Request.
-* **Website Download & Architecture Detection:**
-  * Added Windows ARM64 `.exe` installer and `.zip` portable options to the website download selector (`website/`), with automatic Chromium `userAgentData` architecture detection for Windows ARM64 visitors.
+### 📊 Ratio Statistics (`Analyze > Descriptive Statistics > Ratio...`)
+* **L2 Mathematical Engine (`statcraft_algo::ratio`):**
+  * Computes `Median`, `Mean`, `Weighted Mean`, `Min`, `Max`, `Range`, `SD`, `AAD`, `COD`, `MDCOV`, `MNCOV`, `PRD` (Price-Related Differential), and concentration indices (`WCOC`, `BCOC`).
+  * Computes confidence intervals (`CIN`): Student-$t$ CI for Mean, nonparametric Binomial CI (with actual coverage %) for Median, and Delta-method CI for Weighted Mean.
+  * Supports `BY` grouping (`ASCENDING` / `DESCENDING` / `NOSORT`) with `Total` summary row, `WEIGHT BY` integer frequency rounding, and `MISSING=EXCLUDE|INCLUDE`.
+  * Golden Oracle verified against Python `scipy` ($\le 10^{-6}$, Block 24 in `docs/SPSS_ALGORITHMS_AUDIT.md`).
+* **L5 Syntax & `/OUTFILE` Export (`statcraft_syntax`):**
+  * Full bidirectional `.sps` round-trip for `RATIO STATISTICS num WITH denom [BY group ...] /MISSING=... /OUTFILE(...) /PRINT=...`.
+  * `/OUTFILE` saves per-group and `Total` statistics directly into a new workspace dataset tab or exports to `.csv` / `.stc`.
+* **L6 DialogKit UI & Output Viewer (`statcraft_app`):**
+  * Canonical `RatioDialog` and `Statistics...` subdialog, Output Viewer pivot tables (`tables_ratio/`) with TSV/HTML/TXT export, and complete EN/RU Fluent localization.
+  * Fixed `RatioDialog` column sizing and compact `24 px` variable slots with truncation and hover tooltips.
 
-### 🛡️ Automated Quality Gates: CodeRabbit & SonarQube Cloud
-* **CodeRabbit AI Reviews (`.coderabbit.yaml`):** Configured automated Pull Request reviews aligned with StatCraft's Safe Rust, Zero-Panic, `DialogKit`, Zero-Hardcode i18n, and Vector-First UI standards.
-* **SonarQube Cloud (`.github/workflows/sonarcloud.yml` & `sonar-project.properties`):** Integrated CI-based static analysis uploading `cargo clippy` diagnostics and `cargo-llvm-cov` LCOV test coverage reports to `sonarcloud.io/dashboard?id=kobaltgit_StatCraft`.
-
-### 📋 Full Changelog for v0.4.11
+### 📋 Full Changelog for v0.4.12
 ```markdown
-## [0.4.11] - 2026-12-02
+## [0.4.12] - 2026-12-09
 
 ### Added
-- **Windows ARM64 Release Builds (`aarch64-pc-windows-msvc`):** Automated cross-compilation in `release.yml`, parameterized Inno Setup ARM64 installer (`installer.iss`), PR cross-check in `ci.yml`, and website download matrix + Chromium UA-CH ARM64 detection.
-- **CodeRabbit & SonarQube Cloud:** Added `.coderabbit.yaml`, `sonar-project.properties`, `.github/workflows/sonarcloud.yml` (Clippy JSON + `cargo-llvm-cov` LCOV), and README status badges.
+- **Ratio Statistics (`RATIO STATISTICS`, `stat.ratio`, Spec 039):** L2 engine (`statcraft_algo::ratio`) with Median/Mean/Weighted Mean + CIN (Binomial/t/Delta), AAD, COD, MDCOV, MNCOV, PRD, WCOC/BCOC, BY grouping, WEIGHT BY integer rounding, /OUTFILE dataset/file export, L5 `RATIO STATISTICS` `.sps` round-trip, L6 `RatioDialog` + Output Viewer tables, Golden Oracle tests (Block 24).
+
+### Fixed
+- **`RatioDialog` Layout:** Fixed right sidebar `Statistics...` button width, compact `24 px` variable slots with tooltips, and vertical group sort controls.
 ```
 
 ---
@@ -35,25 +38,28 @@ StatCraft v0.4.11 introduces **official Windows ARM64 (`aarch64-pc-windows-msvc`
 <a name="русский"></a>
 ## Русский
 
-Релиз StatCraft v0.4.11 добавляет **официальные сборки для Windows ARM64 (`aarch64-pc-windows-msvc`)**, обеспечивая нативную работу на устройствах Windows on ARM (Snapdragon / Copilot+ PC) без эмуляции x64, а также подключает **CodeRabbit** для автоматического ревью Pull Request'ов и **SonarQube Cloud** для непрерывного статического анализа и учёта покрытия тестами.
+Релиз StatCraft v0.4.12 добавляет процедуру **Статистики отношений (`RATIO STATISTICS` / `stat.ratio`)** с полным математическим, синтаксическим и интерфейсным паритетом **IBM SPSS Statistics 27**, включая экспорт результатов в новый датасет или файл (`/OUTFILE`) и доработанную верстку диалога `RatioDialog`.
 
-### 🖥️ Нативная поддержка Windows ARM64 (`aarch64-pc-windows-msvc`)
-* **Автоматическая кросс-компиляция под ARM64 в CI и релизах:**
-  * В каждый релиз на GitHub теперь автоматически включаются **портативная сборка (`statcraft-windows-arm64.zip`)** и нативный **установщик Windows ARM64 (`statcraft-windows-arm64-installer.exe`)** наряду со сборками для Windows x64, macOS (ARM64 / Intel) и Linux (x64).
-  * Сценарий `packaging/windows/installer.iss` параметризован для нативной установки на ARM64 (`ArchitecturesAllowed=arm64`, `ArchitecturesInstallIn64BitMode=arm64`).
-  * В `.github/workflows/ci.yml` добавлена джоба `check-windows-arm64`, проверяющая компиляцию под `aarch64-pc-windows-msvc` на каждом Pull Request'е.
-* **Обновление сайта и автоопределение архитектуры:**
-  * В выпадающее меню загрузок на сайте (`website/`) добавлены варианты для Windows ARM64 (`.exe` и `.zip`), а также автоопределение архитектуры ARM64 в Chromium-браузерах через `navigator.userAgentData`.
+### 📊 Статистики отношений (`Анализ → Описательные статистики → Отношения...`)
+* **Математическое ядро L2 (`statcraft_algo::ratio`):**
+  * Расчёт `Median`, `Mean`, `Weighted Mean`, `Min`, `Max`, `Range`, `SD`, `AAD`, `COD`, `MDCOV`, `MNCOV`, `PRD` (индекс регрессивности) и индексов концентрации (`WCOC`, `BCOC`).
+  * Доверительные интервалы (`CIN`): $t$-ДИ для среднего, непараметрический биномиальный ДИ (с фактическим покрытием) для медианы и Delta-метод для взвешенного среднего.
+  * Поддержка группировки `BY` (`ASCENDING` / `DESCENDING` / `NOSORT`) с итоговой строкой `Total`, округления частотных весов `WEIGHT BY` и режимов `MISSING=EXCLUDE|INCLUDE`.
+  * Верификация Golden Oracle против Python `scipy` с точностью $\le 10^{-6}$ (Блок 24 в `docs/SPSS_ALGORITHMS_AUDIT_RU.md`).
+* **Синтаксис L5 и экспорт `/OUTFILE` (`statcraft_syntax`):**
+  * Полный двусторонний `.sps` round-trip для `RATIO STATISTICS num WITH denom [BY group ...] /MISSING=... /OUTFILE(...) /PRINT=...`.
+  * Подкоманда `/OUTFILE` сохраняет статистики по группам и `Total` в новую вкладку датасета или во внешний файл (`.csv` / `.stc`).
+* **Интерфейс `DialogKit` и `Output Viewer` (`statcraft_app`):**
+  * Канонический диалог `RatioDialog` и поддиалог `Статистика...`, сводные таблицы в `Output Viewer` (`tables_ratio/`) с экспортом в TSV/HTML/TXT и полной локализацией EN/RU.
+  * Исправлена верстка `RatioDialog`: фиксированные ширины колонок, ровная кнопка `Статистика...` (`90 × 24 px`) и компактные однострочные слоты переменных (`24 px`) с тултипами.
 
-### 🛡️ Интеграция CodeRabbit и SonarQube Cloud
-* **CodeRabbit (`.coderabbit.yaml`):** Настроено автоматическое ревью Pull Request'ов с проверкой правил Safe Rust, Zero-Panic, `DialogKit`, Zero-Hardcode i18n и Vector-First UI.
-* **SonarQube Cloud (`.github/workflows/sonarcloud.yml` и `sonar-project.properties`):** Подключён CI-анализ с выгрузкой диагностики `cargo clippy` и покрытия тестами `cargo-llvm-cov` (LCOV) в проект `kobaltgit_StatCraft`, а также добавлены статусные бейджи в README.
-
-### 📋 Полный список изменений v0.4.11
+### 📋 Полный список изменений v0.4.12
 ```markdown
-## [0.4.11] - 2026-12-02
+## [0.4.12] - 2026-12-09
 
 ### Added
-- **Сборки Windows ARM64 (`aarch64-pc-windows-msvc`):** Кросс-компиляция в `release.yml`, параметризация Inno Setup (`installer.iss`), проверка PR в `ci.yml`, матрица загрузок и автоопределение ARM64 на сайте.
-- **CodeRabbit и SonarQube Cloud:** Конфигурации `.coderabbit.yaml`, `sonar-project.properties`, workflow `.github/workflows/sonarcloud.yml` (`clippy` + `cargo-llvm-cov`) и бейджи качества в README.
+- **Статистики отношений (`RATIO STATISTICS`, `stat.ratio`, Spec 039):** ядро L2 (`statcraft_algo::ratio`), ДИ (`CIN`), `AAD`, `COD`, `MDCOV`, `MNCOV`, `PRD`, `WCOC`/`BCOC`, группировка `BY`, округление весов `WEIGHT BY`, экспорт `/OUTFILE`, синтаксис `.sps`, диалог `RatioDialog`, таблицы Output Viewer и Golden Oracle (Блок 24).
+
+### Fixed
+- **Верстка `RatioDialog`:** исправлено сжатие кнопки `Статистика...`, выровнены компактные слоты переменных (`24 px`) с тултипами и вертикальный блок сортировки групп.
 ```

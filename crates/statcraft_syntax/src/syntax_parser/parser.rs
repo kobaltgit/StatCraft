@@ -111,6 +111,7 @@ impl SyntaxParser {
                 Some("LOGISTIC REGRESSION")
             }
             ("THEIL", Some(s)) if s.eq_ignore_ascii_case("SEN") => Some("THEIL SEN"),
+            ("RATIO", Some(s)) if s.eq_ignore_ascii_case("STATISTICS") => Some("RATIO STATISTICS"),
             ("ORTHOGONAL", Some(s)) if s.eq_ignore_ascii_case("REGRESSION") => {
                 Some("ORTHOGONAL REGRESSION")
             }
@@ -216,6 +217,9 @@ impl SyntaxParser {
     }
 
     fn split_subcommand_name_value(trimmed: &str) -> (String, &str) {
+        if trimmed.len() >= 8 && trimmed[..8].eq_ignore_ascii_case("OUTFILE(") {
+            return ("OUTFILE".to_string(), trimmed[7..].trim());
+        }
         if let Some(eq_pos) = trimmed.find('=') {
             let candidate_name = trimmed[..eq_pos].trim();
             if !candidate_name.contains(char::is_whitespace)

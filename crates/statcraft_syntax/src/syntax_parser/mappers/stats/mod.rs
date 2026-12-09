@@ -1,6 +1,7 @@
 pub mod crosstabs;
 pub mod deming_regression;
 pub mod frequencies;
+pub mod ratio;
 pub mod theil_sen;
 pub mod ttest;
 pub mod turf;
@@ -31,6 +32,7 @@ pub fn map_stat_command(
         "RELIABILITY" => map_reliability(cmd, dataset),
         "FACTOR" => map_factor(cmd, dataset),
         "MEANS" => map_means(cmd, dataset),
+        "RATIO STATISTICS" => ratio::map_ratio_statistics(cmd, dataset),
         "SPSSINC TURF" | "TURF" => turf::map_turf(cmd, dataset),
         _ => Ok(None),
     }

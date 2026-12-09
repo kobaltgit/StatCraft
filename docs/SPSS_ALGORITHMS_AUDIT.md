@@ -99,6 +99,7 @@ Beyond isolated unit testing, StatCraft enforces mathematical and architectural 
 | **Block 21** | Theil–Sen Robust Linear Regression (`THEIL SEN`) | `theil_sen/` (`engine.rs`, `types.rs`, `mod.rs`) | **100% Verified** | $\le 10^{-6}$ (Sen 1968 & SciPy) |
 | **Block 22** | Orthogonal / Deming Regression (`ORTHOGONAL REGRESSION`) | `deming_regression/` (`engine.rs`, `types.rs`, `mod.rs`) | **100% Verified** | $\le 10^{-6}$ (Deming & `scipy.odr`) |
 | **Block 23** | TURF Analysis (`SPSSINC TURF`) | `turf.rs`, `turf_types.rs`, `turf_heats.rs` | **100% Verified** | $\le 10^{-6}$ (Golden Oracle) |
+| **Block 24** | Ratio Statistics (`RATIO STATISTICS`) | `ratio/` (`mod.rs`, `engine.rs`, `ci.rs`, `outfile.rs`, `types.rs`) | **100% Verified** | $\le 10^{-6}$ (Golden Oracle) |
 
 ---
 
@@ -1094,6 +1095,19 @@ Beyond isolated unit testing, StatCraft enforces mathematical and architectural 
   * **Bitset Unduplicated Reach & Frequency:** Packed `Vec<u64>` respondent-reach masks per item (respecting `WEIGHT BY` and `filter_$`), exact bitwise `OR` subset union with weighted popcount for Reach ($\sum_{i \in \bigcup_{j \in S} R_j} w_i$) and additive Frequency ($\sum_{j \in S} \sum_{i \in R_j} w_i$).
   * **Importance Weights & Tournament Heats:** Weighted score $\sum_{j \in S} w_j f_j$ with `STRICT` validation, `FORCE` required prefix variables, `MINPERCENT` screening, `REMOVALCYCLES`, `MAXSETS` checked `u128` operation estimator, and deterministic Tournament Heats partitioning for large $n$.
 * **Verdict:** **100% Verified against Golden Oracle survey matrices ($\le 10^{-6}$).**
+
+---
+
+### Block 24: Ratio Statistics (Feature 039 — `RATIO STATISTICS`)
+
+#### 24.1. `RATIO STATISTICS` (IBM SPSS Statistics 27 Algorithms pp. 1033–1037)
+* **Implementation:** [`crates/statcraft_algo/src/ratio/`](../crates/statcraft_algo/src/ratio/) (`mod.rs`, `engine.rs`, `ci.rs`, `outfile.rs`, `types.rs`)
+* **Golden Oracle Tests:** `ratio_oracle_test::{test_ratio_oracle_grouped_statistics_and_ci, test_ratio_sort_orders, test_ratio_weight_rounding_and_missing_modes, test_ratio_outfile_dataset_structure}`
+* **Mathematical Formula Verification:**
+  * **Validity & Frequency Weighting:** Valid cases require positive numerator ($N_i > 0$) and denominator ($D_i > 0$) with non-missing values (`SYSMIS` always excluded; user-missing controlled via `/MISSING=EXCLUDE|INCLUDE`); active `WEIGHT BY` values are rounded to nearest integer (`round()`) with $\le 0$ excluded.
+  * **Central Tendency & Dispersion:** `Median`, `Mean` ($\bar{R}$), `Weighted Mean` ($\hat{R} = \sum w_i N_i / \sum w_i D_i$), `Min`, `Max`, `Range`, `SD` ($ddof=1$), `AAD` ($\frac{1}{W}\sum w_i |R_i - \tilde{R}|$), `COD` ($100 \cdot \text{AAD}/\tilde{R}$), `MDCOV` ($100 \cdot \text{RMSE}_{\text{median}}/\tilde{R}$), `MNCOV` ($100 \cdot s/\bar{R}$), `PRD` ($\bar{R}/\hat{R}$), `WCOC` ($\pm g\%$ of median), and `BCOC` (custom intervals).
+  * **Confidence Intervals & `/OUTFILE`:** Student-$t$ CI for Mean ($df = W - 1$), nonparametric Binomial order-statistic CI for Median (incomplete beta / actual coverage %), Delta-method variance CI for Weighted Mean, and structured `DataSet` synthesis for `/OUTFILE`.
+* **Verdict:** **100% Verified against Golden Oracle ($\le 10^{-6}$).**
 
 ---
 

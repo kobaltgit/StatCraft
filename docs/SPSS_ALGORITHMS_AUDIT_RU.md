@@ -99,6 +99,7 @@
 | **Блок 21** | Робастная регрессия Тейла — Сена (`THEIL SEN`) | `theil_sen/` (`engine.rs`, `types.rs`, `mod.rs`) | **100% Верифицировано** | $\le 10^{-6}$ (Sen 1968 и SciPy) |
 | **Блок 22** | Ортогональная регрессия и Деминга (`ORTHOGONAL REGRESSION`) | `deming_regression/` (`engine.rs`, `types.rs`, `mod.rs`) | **100% Верифицировано** | $\le 10^{-6}$ (Deming и `scipy.odr`) |
 | **Блок 23** | TURF-анализ (`SPSSINC TURF`) | `turf.rs`, `turf_types.rs`, `turf_heats.rs` | **100% Верифицировано** | $\le 10^{-6}$ (Golden Oracle) |
+| **Блок 24** | Статистики отношений (`RATIO STATISTICS`) | `ratio/` (`mod.rs`, `engine.rs`, `ci.rs`, `outfile.rs`, `types.rs`) | **100% Верифицировано** | $\le 10^{-6}$ (Golden Oracle) |
 
 ---
 
@@ -1102,6 +1103,19 @@
   * **Битовый охват и частота:** упакованные маски `Vec<u64>` по респондентам (с учётом `WEIGHT BY` и `filter_$`), точное побитовое `OR` объединение подмножеств со взвешенным popcount для Reach ($\sum_{i \in \bigcup_{j \in S} R_j} w_i$) и суммарной частотой ($\sum_{j \in S} \sum_{i \in R_j} w_i$).
   * **Веса важности и турнирные забеги (Heats):** взвешенная оценка $\sum_{j \in S} w_j f_j$ с проверкой `STRICT`, обязательные переменные `FORCE`, фильтрация `MINPERCENT`, циклы удаления `REMOVALCYCLES`, защита `MAXSETS` на `u128` и детерминированный турнирный отбор `Tournament Heats` для больших $n$.
 * **Вердикт:** **100% верифицировано на эталонных матрицах опросов Golden Oracle ($\le 10^{-6}$).**
+
+---
+
+### Блок 24: Статистики отношений (Feature 039 — `RATIO STATISTICS`)
+
+#### 24.1. `RATIO STATISTICS` (IBM SPSS Statistics 27 Algorithms pp. 1033–1037)
+* **Реализация:** [`crates/statcraft_algo/src/ratio/`](../crates/statcraft_algo/src/ratio/) (`mod.rs`, `engine.rs`, `ci.rs`, `outfile.rs`, `types.rs`)
+* **Тесты Golden Oracle:** `ratio_oracle_test::{test_ratio_oracle_grouped_statistics_and_ci, test_ratio_sort_orders, test_ratio_weight_rounding_and_missing_modes, test_ratio_outfile_dataset_structure}`
+* **Верификация математических формул:**
+  * **Валидность наблюдений и частотные веса:** валидны наблюдения с положительными числителем ($N_i > 0$) и знаменателем ($D_i > 0$) без пропусков (`SYSMIS` исключаются всегда, user-missing — по `/MISSING=EXCLUDE|INCLUDE`); веса `WEIGHT BY` округляются до ближайшего целого (`round()`), веса $\le 0$ исключаются.
+  * **Центральная тенденция и разброс:** `Median`, `Mean` ($\bar{R}$), `Weighted Mean` ($\hat{R} = \sum w_i N_i / \sum w_i D_i$), `Min`, `Max`, `Range`, `SD` ($ddof=1$), `AAD` ($\frac{1}{W}\sum w_i |R_i - \tilde{R}|$), `COD` ($100 \cdot \text{AAD}/\tilde{R}$), `MDCOV` ($100 \cdot \text{RMSE}_{\text{median}}/\tilde{R}$), `MNCOV` ($100 \cdot s/\bar{R}$), `PRD` ($\bar{R}/\hat{R}$), `WCOC` ($\pm g\%$ от медианы) и `BCOC` (заданные интервалы).
+  * **Доверительные интервалы и `/OUTFILE`:** $t$-интервал для среднего ($df = W - 1$), непараметрический биномиальный ДИ медианы с расчётом фактического покрытия, Delta-метод для взвешенного среднего и генерация `DataSet` для `/OUTFILE`.
+* **Вердикт:** **100% верифицировано на эталоне Golden Oracle ($\le 10^{-6}$).**
 
 ---
 

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.4.12] - 2026-12-09
+
+### Added
+- **Ratio Statistics (`RATIO STATISTICS`, `stat.ratio`, Spec 039):**
+  - Implemented clean-room Ratio Statistics engine in `statcraft_algo::ratio` (`types.rs`, `ci.rs`, `outfile.rs`, `engine.rs`, `mod.rs`) aligned with IBM SPSS Statistics 27 Algorithms (pp. 1033–1037).
+  - Supports `Median`, `Mean`, `Weighted Mean`, `CIN` confidence intervals (Student-$t$ for Mean, nonparametric Binomial order-statistic CI with actual coverage for Median, Delta-method CI for Weighted Mean), `Min`, `Max`, `Range`, `SD`, `AAD`, `COD`, `MDCOV`, `MNCOV`, `PRD` (Price-Related Differential), `WCOC`, and `BCOC`.
+  - Supports `BY` grouping (`ASCENDING` / `DESCENDING` / `NOSORT`) with `Total` summary row, `WEIGHT BY` integer frequency rounding, `MISSING=EXCLUDE|INCLUDE`, and `/OUTFILE` export to a new workspace dataset tab or `.csv`/`.stc` file.
+  - Registered `RatioCommand` (`stat.ratio`) in `statcraft_syntax` with full `RATIO STATISTICS` `.sps` round-trip (`/PRINT` and `/OUTFILE`).
+  - Added canonical `DialogKit` UI (`RatioDialog` + `Statistics...` subdialog) under **Analyze > Descriptive Statistics > Ratio...**, Output Viewer pivot tables (`tables_ratio/`) with TSV/HTML/TXT export, and complete Fluent localization (`locales/en.ftl`, `locales/ru.ftl`).
+  - Added Golden Oracle tests (`ratio_oracle_test.rs`), syntax tests (`ratio_syntax_test.rs`), and Output Viewer / DialogKit invariants, audited as **Block 24** in `docs/SPSS_ALGORITHMS_AUDIT*.md` and synced to `website/`.
+
+### Fixed
+- **`RatioDialog` Layout Alignment:** Fixed right sidebar compression (`Statistics...` button wrapping vertically), tightened single-line variable slots (`24 px`) with truncation and hover tooltips, and stacked group sort radio controls vertically inside `DialogShell::standard`.
+
+---
+
 ## [0.4.11] - 2026-12-02
 
 ### Added

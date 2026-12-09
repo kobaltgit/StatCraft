@@ -50,6 +50,7 @@ pub mod programmability;
 pub mod rank_cases;
 #[cfg(test)]
 mod rank_cases_tests;
+pub mod ratio;
 pub mod recode;
 pub mod regression;
 #[cfg(test)]
@@ -195,6 +196,11 @@ pub use partial_corr::{
 };
 pub use programmability::*;
 pub use rank_cases::{compute_ranks, inv_normal_cdf, RankDirection, RankType, TiesHandling};
+pub use ratio::{
+    build_ratio_outfile_dataset, compute_ratio_statistics, RatioCaseSummaryRow,
+    RatioConfidenceInterval, RatioGroupResult, RatioGroupSort, RatioMissingMode, RatioOptions,
+    RatioOutfileSpec, RatioRequestedStats, RatioResult,
+};
 pub use recode::{apply_recode, NewValueSpec, OldValueRule, RecodeMapping, RecodePlan};
 pub use regression::{
     compute_linear_regression, compute_linear_regression_bootstrap, invert_matrix,

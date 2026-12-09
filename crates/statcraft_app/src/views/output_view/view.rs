@@ -13,7 +13,7 @@ use super::{
     render_spss_means, render_spss_multinomial_logistic_tables,
     render_spss_multivariate_glm_tables, render_spss_onesample_ttest_tables,
     render_spss_oneway_anova_tables, render_spss_paired_ttest_tables,
-    render_spss_partial_corr_tables, render_spss_programmability_tables,
+    render_spss_partial_corr_tables, render_spss_programmability_tables, render_spss_ratio,
     render_spss_related_samples_tables, render_spss_reliability, render_spss_repeated_glm_tables,
     render_spss_summarize_tables, render_spss_survival_tables, render_spss_theil_sen,
     render_spss_univariate_glm_tables,
@@ -251,6 +251,9 @@ pub fn render_output_view_with_workspace(
                                     }
                                     OutputItemKind::TheilSen(item) => {
                                         render_spss_theil_sen(ui, item);
+                                    }
+                                    OutputItemKind::Ratio(item) => {
+                                        render_spss_ratio(ui, item);
                                     }
                                     OutputItemKind::DemingRegression(item) => {
                                         render_spss_deming_regression(ui, item);

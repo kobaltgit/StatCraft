@@ -12,6 +12,8 @@ use statcraft_app::views::output_view::{
 mod crosstabs;
 #[path = "output_viewer_invariants/fixtures.rs"]
 mod fixtures;
+#[path = "output_viewer_invariants/ratio.rs"]
+mod ratio;
 #[path = "output_viewer_invariants/turf.rs"]
 mod turf;
 use fixtures::*;

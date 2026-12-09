@@ -1,8 +1,9 @@
 use super::app::{StatCraftApp, StatusMessage};
 use super::dialogs::{
     render_crosstabs_dialog, render_descriptives_dialog, render_explore_dialog,
-    render_frequencies_dialog, render_turf_dialog, CrosstabsDialogAction, DescriptivesDialogAction,
-    ExploreDialogAction, FrequenciesDialogAction, TurfDialogAction,
+    render_frequencies_dialog, render_ratio_dialog, render_turf_dialog, CrosstabsDialogAction,
+    DescriptivesDialogAction, ExploreDialogAction, FrequenciesDialogAction, RatioDialogAction,
+    TurfDialogAction,
 };
 use serde_json::json;
 use statcraft_i18n::t;
@@ -457,6 +458,109 @@ impl StatCraftApp {
                 self.output_view_state.add_entry(t!("output-log"), sps);
             }
             TurfDialogAction::None => {}
+        }
+
+        // 6. Ratio Statistics Dialog
+        let ratio_action =
+            render_ratio_dialog(ctx, self.dataset.as_ref(), &mut self.ratio_dialog_state);
+
+        match ratio_action {
+            RatioDialogAction::Run(options) => {
+                let sps_log = statcraft_syntax::commands::RatioCommand::to_sps(&options);
+                match serde_json::to_value(&options) {
+                    Ok(params) => {
+                        match self
+                            .command_bus
+                            .execute("stat.ratio", &mut self.dataset, params)
+                        {
+                            Ok(result_val) => {
+                                match serde_json::from_value::<statcraft_algo::RatioResult>(
+                                    result_val,
+                                ) {
+                                    Ok(result) => {
+                                        if let Some(ref outfile_spec) = options.outfile {
+                                            match statcraft_algo::build_ratio_outfile_dataset(
+                                                &result,
+                                                &outfile_spec.stats,
+                                            ) {
+                                                Ok(out_ds) => {
+                                                    let target = outfile_spec.target.trim();
+                                                    let lower = target.to_ascii_lowercase();
+                                                    if lower.ends_with(".sav") {
+                                                        self.status_message = StatusMessage::Error(
+                                                            t!("ratio-outfile-sav-unsupported"),
+                                                        );
+                                                    } else if lower.ends_with(".csv") {
+                                                        if let Err(e) =
+                                                            statcraft_io::export_raw_table_to_csv_path(
+                                                                target,
+                                                                &out_ds.table,
+                                                                &statcraft_io::CsvExportOptions::default(),
+                                                            )
+                                                        {
+                                                            self.status_message =
+                                                                StatusMessage::Error(e.to_string());
+                                                        }
+                                                    } else if lower.ends_with(".stc") {
+                                                        let meta_json = serde_json::to_string(
+                                                            &out_ds.dictionary,
+                                                        )
+                                                        .unwrap_or_else(|_| "{}".to_string());
+                                                        let container =
+                                                            statcraft_io::StcContainer::new(
+                                                                "RatioStats",
+                                                                meta_json,
+                                                                out_ds.table,
+                                                                None,
+                                                                None,
+                                                                None,
+                                                            );
+                                                        if let Err(e) =
+                                                            statcraft_io::save_stc_container_to_path(
+                                                                target, &container,
+                                                            )
+                                                        {
+                                                            self.status_message =
+                                                                StatusMessage::Error(e.to_string());
+                                                        }
+                                                    } else {
+                                                        let tab_name = if target.is_empty() {
+                                                            self.workspace.next_default_name()
+                                                        } else {
+                                                            target.to_string()
+                                                        };
+                                                        self.workspace
+                                                            .add_dataset(out_ds, tab_name, None);
+                                                    }
+                                                }
+                                                Err(e) => {
+                                                    self.status_message =
+                                                        StatusMessage::Error(e.to_string());
+                                                }
+                                            }
+                                        }
+                                        self.output_view_state.add_ratio(result, sps_log);
+                                    }
+                                    Err(e) => {
+                                        self.status_message = StatusMessage::Error(e.to_string());
+                                    }
+                                }
+                            }
+                            Err(e) => {
+                                self.status_message = StatusMessage::Error(e.to_string());
+                            }
+                        }
+                    }
+                    Err(e) => {
+                        self.status_message = StatusMessage::Error(e.to_string());
+                    }
+                }
+            }
+            RatioDialogAction::Paste(options) => {
+                let sps = statcraft_syntax::commands::RatioCommand::to_sps(&options);
+                self.output_view_state.add_entry(t!("output-log"), sps);
+            }
+            RatioDialogAction::None => {}
         }
     }
 }

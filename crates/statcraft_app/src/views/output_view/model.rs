@@ -91,6 +91,7 @@ pub enum OutputItemKind {
     TwoRelatedSamples(Vec<RelatedPairTestResult>),
     LinearRegression(Box<LinearRegressionResult>),
     TheilSen(Box<super::tables_theil_sen::TheilSenOutputItem>),
+    Ratio(Box<super::tables_ratio::RatioOutputItem>),
     DemingRegression(Box<super::tables_deming_regression::DemingRegressionOutputItem>),
     Turf(Box<super::tables_turf::TurfOutputItem>),
     PartialCorrelations(Box<PartialCorrResult>),

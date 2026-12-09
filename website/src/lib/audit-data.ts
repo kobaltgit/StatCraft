@@ -646,4 +646,31 @@ export const AUDIT_BLOCKS: AuditBlock[] = [
     notesEn: "Includes FORCE prefix, MINPERCENT screening, REMOVALCYCLES, MAXSETS limit guard, and Tournament Heats heuristics.",
     notesRu: "Включает обязательные переменные FORCE, фильтрацию MINPERCENT, циклы исключения, защиту MAXSETS и эвристику заездов.",
   },
+  {
+    id: "block-24",
+    number: 24,
+    titleEn: "Ratio Statistics",
+    titleRu: "Статистики отношений",
+    procedures: ["RATIO STATISTICS"],
+    referencePage: "IBM SPSS 27 Algorithms pp. 1033–1037",
+    implementationFiles: ["ratio/mod.rs", "ratio/engine.rs", "ratio/ci.rs", "ratio/outfile.rs", "ratio/types.rs"],
+    status: "verified",
+    oraclePrecision: "≤ 10⁻⁶ (Golden Oracle)",
+    formulas: [
+      {
+        name: "Dispersion & Price-Related Differential (COD, PRD)",
+        latex: "\\mathrm{COD} = 100 \\cdot \\frac{\\mathrm{AAD}}{\\tilde{R}}, \\quad \\mathrm{PRD} = \\frac{\\bar{R}}{\\hat{R}}, \\quad \\hat{R} = \\frac{\\sum w_i N_i}{\\sum w_i D_i}",
+        descriptionEn: "Median-based dispersion (AAD, COD, MDCOV), mean-based COV (MNCOV), and regressivity index (PRD) with rounded integer weights",
+        descriptionRu: "Меры разброса относительно медианы (AAD, COD, MDCOV), относительно среднего (MNCOV) и индекс регрессивности (PRD) с округлением частотных весов",
+      },
+      {
+        name: "Confidence Intervals & Concentration (CIN, WCOC, BCOC)",
+        latex: "\\mathrm{CI}_{\\mathrm{med}} : I_{0.5}(n - r + 1, r), \\quad \\mathrm{Var}(\\hat{R}) \\approx \\frac{\\sum w_i (N_i - \\hat{R} D_i)^2}{(\\sum w_i D_i)^2}",
+        descriptionEn: "Nonparametric Binomial CI for median, Student-t CI for mean, Delta-method CI for weighted mean, and WCOC/BCOC concentration indices",
+        descriptionRu: "Непараметрический биномиальный ДИ медианы, t-ДИ среднего, Delta-метод для взвешенного среднего и индексы концентрации WCOC/BCOC",
+      },
+    ],
+    notesEn: "Supports BY grouping (ASCENDING/DESCENDING/NOSORT), Total summary, and /OUTFILE dataset/file export.",
+    notesRu: "Поддерживает группировку BY (ASCENDING/DESCENDING/NOSORT), строку Total и экспорт /OUTFILE в датасет или файл.",
+  },
 ];

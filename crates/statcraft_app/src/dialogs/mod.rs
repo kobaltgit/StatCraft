@@ -42,6 +42,7 @@ pub mod partial_corr_dialog;
 pub mod programmability_dialog;
 pub mod random_seed_dialog;
 pub mod rank_cases_dialog;
+pub mod ratio_dialog;
 pub mod recode_dialog;
 pub mod recode_old_new_dialog;
 pub mod regression_dialog;
@@ -175,6 +176,9 @@ pub use random_seed_dialog::{
 };
 pub use rank_cases_dialog::{
     render_rank_cases_dialog, RankCasesDialogAction, RankCasesDialogState,
+};
+pub use ratio_dialog::{
+    render_ratio_dialog, RatioDialogAction, RatioDialogState, RatioOutfileMode,
 };
 pub use recode_dialog::{
     render_recode_dialog, RecodeDialogAction, RecodeDialogState, RecodeMode, RecodePair,

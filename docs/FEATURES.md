@@ -187,6 +187,10 @@ All statistical algorithms in StatCraft are implemented in **100% pure Safe Rust
   * Advanced Selection heuristics (`HEATS`) with heat size and winners configuration for massive combinatorial spaces ($n > 20$).
   * SPSS-style DialogKit UI with `Importance Weights...` and `Advanced Selection...` subdialogs, `DialogSize::Compute`, and full `SPSSINC TURF` / `TURF` syntax round-trip.
   * Output Viewer: Case & Parameter Summary table, Reach & Frequency Pivot Tables per cycle and size, vector Reach & Frequency curves (`egui_plot` style with dual curves and legend), and TSV/HTML export.
+* **Ratio Statistics (`RATIO STATISTICS`):**
+  * Descriptive statistics for the ratio of two scale variables ($R_i = N_i / D_i$) with optional grouping (`BY group`, `ASCENDING` / `DESCENDING` / `NOSORT`), `Total` summary row, frequency weight rounding, and `MISSING=EXCLUDE|INCLUDE`.
+  * Central tendency & confidence intervals: `Median` (nonparametric Binomial CI with actual coverage), `Mean` ($t$-distribution CI), `Weighted Mean` (Delta-method CI), plus dispersion & uniformity metrics (`Min`, `Max`, `Range`, `SD`, `AAD`, `COD`, `MDCOV`, `MNCOV`, `PRD` Price-Related Differential) and concentration indices (`WCOC`, `BCOC`).
+  * Canonical DialogKit UI (`RatioDialog` + `Statistics...` subdialog), Output Viewer pivot tables with TSV/HTML/TXT export, full `RATIO STATISTICS` `.sps` round-trip, and `/OUTFILE` export to a new workspace dataset tab or `.csv`/`.stc` file.
 
 ### 4.2. Mean Comparisons & Analysis of Variance (Compare Means)
 *Note: All procedures below (`Means`, `One-Sample T Test`, `Independent-Samples T Test`, `Paired-Samples T Test`, and `One-Way ANOVA`) support the reusable `Bootstrap` subdialog (`Percentile` / `BCa`, `Simple` / `Stratified`, `MT19937` seed) with `Bootstrap Specifications` and CI/Bias/SE tables in Output Viewer & TSV export.*

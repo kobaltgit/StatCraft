@@ -12,14 +12,14 @@ use crate::commands::{
     MergeCasesCommand, MergeVarsCommand, MultinomialLogisticCommand, MultivariateGlmCommand,
     OneSampleTTestCommand, OneWayAnovaCommand, OpenFileCommand, OptimalBinningCommand,
     PairedSamplesTTestCommand, PartialCorrCommand, PrepareDataModelingCommand,
-    ProgrammabilityCommand, RandomSeedCommand, RankCasesCommand, RecodeIntoDifferentCommand,
-    RecodeIntoSameCommand, RelatedSamplesTestCommand, ReliabilityCommand, RepeatedGlmCommand,
-    ReplaceMissingCommand, SaveFileCommand, SelectCasesCommand, SetLabelCommand, SetMeasureCommand,
-    ShiftValuesCommand, SortCasesCommand, SortVariablesCommand, SplitFileCommand, SummarizeCommand,
-    TheilSenCommand, TransposeCommand, TurfCommand, UnivariateGlmCommand, VarAddCommand,
-    VarDeleteCommand, VarRenameCommand, VarSetAlignCommand, VarSetDecimalsCommand,
-    VarSetMissingValuesCommand, VarSetTypeCommand, VarSetValueLabelsCommand, VarSetWidthCommand,
-    VisualBinningCommand, WeightCasesCommand,
+    ProgrammabilityCommand, RandomSeedCommand, RankCasesCommand, RatioCommand,
+    RecodeIntoDifferentCommand, RecodeIntoSameCommand, RelatedSamplesTestCommand,
+    ReliabilityCommand, RepeatedGlmCommand, ReplaceMissingCommand, SaveFileCommand,
+    SelectCasesCommand, SetLabelCommand, SetMeasureCommand, ShiftValuesCommand, SortCasesCommand,
+    SortVariablesCommand, SplitFileCommand, SummarizeCommand, TheilSenCommand, TransposeCommand,
+    TurfCommand, UnivariateGlmCommand, VarAddCommand, VarDeleteCommand, VarRenameCommand,
+    VarSetAlignCommand, VarSetDecimalsCommand, VarSetMissingValuesCommand, VarSetTypeCommand,
+    VarSetValueLabelsCommand, VarSetWidthCommand, VisualBinningCommand, WeightCasesCommand,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -66,6 +66,7 @@ impl CommandBus {
         bus.register(Box::new(CellEditCommand));
         bus.register(Box::new(BatchReplaceCommand::default()));
         bus.register(Box::new(DescriptivesCommand::new()));
+        bus.register(Box::new(RatioCommand::new()));
         bus.register(Box::new(ExploreCommand));
         bus.register(Box::new(FrequenciesCommand));
         bus.register(Box::new(OneSampleTTestCommand));

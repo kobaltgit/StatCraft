@@ -10,6 +10,7 @@ Thumbs.db
 /.statcraft
 crates/statcraft_app/.statcraft
 *.pdf
+docs/spss27/txt/
 /.gemini
 scratch/
 test_data/Dataset.stc
